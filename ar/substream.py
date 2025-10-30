@@ -19,8 +19,6 @@ class Substream(io.RawIOBase):
             raise ValueError(f"Unexpected origin: {origin}")
 
     def read(self, n=None):
-        if n is None:
-            n = self.size
         prev = self.file.tell()
         self.file.seek(self.start + self.position)
         data = self.file.read(n if self.position + n <= self.size else self.size - self.position)
