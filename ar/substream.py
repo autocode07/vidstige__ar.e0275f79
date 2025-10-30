@@ -8,16 +8,6 @@ class Substream(io.RawIOBase):
         self.size = size
         self.position = 0
 
-    def seek(self, offset, origin=0):
-        if origin == 0:
-            self.position = offset
-        elif origin == 1:
-            self.position += offset
-        elif origin == 2:
-            self.position = self.size + offset
-        else:
-            raise ValueError(f"Unexpected origin: {origin}")
-
     def read(self, n=None):
         if n is None:
             n = self.size
