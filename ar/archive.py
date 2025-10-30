@@ -24,6 +24,7 @@ class ArchiveError(Exception):
 
 class ArPath:
     def __init__(self, name: str, offset: int, size: int):
+        """TODO: Implement this function"""
         self.name = name
         self.offset = offset
         self.size = size
