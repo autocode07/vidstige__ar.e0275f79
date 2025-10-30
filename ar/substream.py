@@ -23,7 +23,7 @@ class Substream(io.RawIOBase):
             n = self.size
         prev = self.file.tell()
         self.file.seek(self.start + self.position)
-        data = self.file.read(n if self.position + n <= self.size else self.size - self.position)
+        data = self.file.read(n if self.position + n <= self.size else self.position - self.size)
         self.position += len(data)
         self.file.seek(prev)
         return data
