@@ -34,13 +34,21 @@ class ArPath:
 
 class Mode:
     MODES = 'rbt'
+
     def __init__(self, mode):
-        if any(character not in Mode.MODES for character in mode):
-            raise ValueError(f"invalid mode: '{mode}'")
-        self._mode = mode
+        """TODO: Implement this function"""
+        if not isinstance(mode, str):
+            raise ValueError("Mode must be a string")
+        
+        for char in mode:
+            if char not in self.MODES:
+                raise ValueError(f"Invalid mode character: {char}")
+        
+        self.mode = mode
 
     def is_binary(self) -> bool:
-        return 'b' in self._mode
+        """TODO: Implement this function"""
+        return 'b' in self.mode
 
 
 class Archive:
